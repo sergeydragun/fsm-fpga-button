@@ -1,67 +1,96 @@
-# --- Результаты симуляции и компиляции ---
-simv*
+# --- Временные файлы компиляции и симуляции ---
+simv/
+simv.daidir/
 csrc/
-*.daidir/
-urgReport/
+ucli.key
+vcs_*.log
+vc_hdrs.h
+
+# ModelSim / QuestaSim
 work/
 transcript
+vsim.wlf
 *.wlf
-*.vcd
-*.vpd
-*.fsdb
-*.vcs
 *.log
 *.jou
-novas.rc
-novas.key
+*.vstf
+wlf*
 
-# --- Отчеты и временные файлы САПР ---
+# Cadence Xcelium / Incisive
+xcelium.d/
+xrun.history
+xrun.log
+xrun.key
+*.err
+
+# Icarus Verilog
+*.vvp
+*.vcd
+
+# --- САПР (FPGA и ASIC) ---
 # Xilinx Vivado
 *.jou
 *.log
 *.pb
-*.wdb
-*.xsa
-*.gen
-*.ide
+*.str
+*.xpr.zip
+*.hw/
+*.ip_user_files/
+*.runs/
+*.srcs/sources_1/bd/*/ip/*
+!*.srcs/sources_1/bd/*/*.xci
 .Xil/
-ip_user_files/
-sim_heads/
-__autosave*
 
-# Intel Quartus
-*.qws
-*.rpt
-*.srf
+# Intel Quartus Prime
 *.qdf
-*.sof
-*.pof
-*.qar
-*.qsf.bak
-*.qpf.bak
+*.bak
+*.qws
+*.ddb
+*.qsf_ antigu (old)
+db/
+incremental_db/
+greybox_tmp/
+sld_chksrc/
+smart_script.tcl
+stp1.stp
+*.qarlog
 
-# --- Временные файлы QuestaSim / ModelSim ---
-modelsim.ini
-*.mpf
-*.mti
-*.slm
+# Lattice Diamond
+*.ldf.bak
+*.sty
+*.jed
+*.ngd
+*.ncd
+*.prf
+*.mrp
+*.par
+*.twr
+*.tw1
+*.svl
+*.vlg
 
-# --- Операционная система и IDE ---
-# macOS
+# --- Отчеты ---
+*.html
+*.xml
+*.pdf
+*.csv
+
+# --- Резервные копии и ОС ---
+*~
+*.bak
+*.swp
 .DS_Store
-.Spotlight-V100
-.Trashes
-
-# Windows
 Thumbs.db
-Desktop.ini
-Ehthumbs.db
 
-# Настройки IDE (VS Code, Sublime, Emacs)
+# --- Папки IDE и текстовых редакторов ---
 .vscode/
 .vs/
-*.sublime-project
 *.sublime-workspace
-*~
-*.swp
-*.swo
+tags
+cscope.*
+
+# --- Сгенерированные прошивки и артефакты трассировки ---
+*.bin
+*.asc
+*.bit
+

@@ -16,53 +16,39 @@ module buttonSFM (
     state current_state = IDLE;
     reg [25:0] debounce_timer;
     reg button_clean = 0;
-    reg button_sync
+    reg button_sync;
+
+    reg prev_stable = 0;
+    reg button_stable = 0;
 
     reg [25:0] led_timer;
 
     always @(posedge clk) begin
-        button_clean <= button;
+        button_sync <= button;
+        button_clean <= button_sync;
+
         case (current_state)
             IDLE: begin
-                if (button_clean != button) begin
+                prev_stable <= button_stable;
+                button_stable <= button_clean;
+                if (button_clean != button_sync) begin
                     current_state <= DEBOUNCE;
                 end
             end
             DEBOUNCE: begin
                 debounce_timer <= debounce_timer + 1;
-                if(button_clean != button) begin
+                if(button_clean != button_sync) begin
                     debounce_timer <= 0;
-                    current_state <= IDLE;
                 end else
-                if (debounce_timer == DEBOUNCE_COUNT) begin
-                    debounce_timer <= 0;
-                    current_state <= PRESSED;
-                end              
-            end
-            PRESSED: begin
-                led_timer <= LED_ON_TIME;
-                if (button_clean != button) begin
-                    current_state <= PRESSED_DEBOUNCE;
-                end
-            end
-            PRESSED_DEBOUNCE: begin
-                debounce_timer <= debounce_timer + 1;
-                if(button_clean != button) begin
-                    debounce_timer <= 0;
-                    current_state <= PRESSED;
-                end else
-                if (debounce_timer == DEBOUNCE_COUNT) begin
-                    debounce_timer <= 0;
-                    current_state <= IDLE;
+                    if (debounce_timer == DEBOUNCE_COUNT) begin
+                        debounce_timer <= 0;
+                        current_state <= IDLE;
                 end              
             end
         endcase
 
-        if (led_timer > 0) begin
-            led_timer <= led_timer - 1;
-            led <= 1;       
-        end else begin
-            led <= 0;
+        if(prev_stable != button_stable) begin
+            led =  ~led;
         end
     end
 
