@@ -1,0 +1,67 @@
+# --- Результаты симуляции и компиляции ---
+simv*
+csrc/
+*.daidir/
+urgReport/
+work/
+transcript
+*.wlf
+*.vcd
+*.vpd
+*.fsdb
+*.vcs
+*.log
+*.jou
+novas.rc
+novas.key
+
+# --- Отчеты и временные файлы САПР ---
+# Xilinx Vivado
+*.jou
+*.log
+*.pb
+*.wdb
+*.xsa
+*.gen
+*.ide
+.Xil/
+ip_user_files/
+sim_heads/
+__autosave*
+
+# Intel Quartus
+*.qws
+*.rpt
+*.srf
+*.qdf
+*.sof
+*.pof
+*.qar
+*.qsf.bak
+*.qpf.bak
+
+# --- Временные файлы QuestaSim / ModelSim ---
+modelsim.ini
+*.mpf
+*.mti
+*.slm
+
+# --- Операционная система и IDE ---
+# macOS
+.DS_Store
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Desktop.ini
+Ehthumbs.db
+
+# Настройки IDE (VS Code, Sublime, Emacs)
+.vscode/
+.vs/
+*.sublime-project
+*.sublime-workspace
+*~
+*.swp
+*.swo
